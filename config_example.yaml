@@ -1,0 +1,42 @@
+# Excel Transformation Config Template
+# Copy this file to 'config.yaml' and edit as needed.
+# Run with: python3 main.py data.xlsx --config config.yaml
+
+# --------------------------------------------------------------------
+# Global Settings
+# --------------------------------------------------------------------
+# auto_root: "./output"       # Directory where results are saved
+# auto_name: "project_x"      # Sub-folder name
+# auto_date_format: "MDDYY"   # Date format for folders (MDDYY, MMDDYY, YYYYMMDD)
+# encoding: "utf-8"           # Output CSV encoding
+# na: ""                      # String to replace missing values (e.g., "NULL")
+
+# --------------------------------------------------------------------
+# Input Processing
+# --------------------------------------------------------------------
+# header_row: 1               # Row number where headers are located (1-based)
+# include_sheets: "Sheet1;Sheet2" # Semicolon-separated list of sheets to process
+# exclude_sheets: "Meta;Log"      # Semicolon-separated list of sheets to skip
+
+# --------------------------------------------------------------------
+# Filtering & Splitting
+# --------------------------------------------------------------------
+# filter: "Age > 18"          # Pandas query string to filter rows
+# split_by: "Region"          # Split output into multiple CSVs by this column
+# merge_output: false         # If true, combines all sheets into one CSV
+# merge_filename: "Merged"    # Filename if merge_output is true
+
+# --------------------------------------------------------------------
+# Column Transformations
+# --------------------------------------------------------------------
+# coerce: "Price:float:2; Qty:int"    # Enforce types (Col:Type:Decimals)
+# rename: "OldName->NewName"          # Rename columns globally
+
+# --------------------------------------------------------------------
+# Per-Sheet Overrides
+# --------------------------------------------------------------------
+# You can define specific rules per sheet using the syntax: "SheetName:Rule"
+
+# coerce_per_sheet: "Sheet1:Cost:float:2"
+# rename_per_sheet: "Sheet1:ID->Ref_ID"
+# update_values: "Sheet1:Status=Active"
